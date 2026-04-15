@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nails Mony Dashboard ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>Mony<span>Nails</span></h2>
+            </div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="nav-link active" onclick="showSection('dashboard', this)"><i class="fas fa-home"></i> Dashboard</li>
+                    <li class="nav-link" onclick="showSection('booking-list', this)"><i class="fas fa-calendar-check"></i> Data Booking</li>
+                    <li class="nav-link" onclick="showSection('favorit-list', this)"><i class="fas fa-heart"></i> Favorit</li>
+                    <li class="nav-link" onclick="showSection('akun-saya', this)"><i class="fas fa-user-circle"></i> Akun Saya</li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            
+            <section id="dashboard" class="content-section">
+                <header class="header-text">
+                    <h1>Nails Mony Dashboard ✨</h1>
+                </header>
+
+                <div class="audio-box">
+                    <p><i class="fas fa-music"></i> Relaxing Music</p>
+                    <audio controls>
+                        <source src="WhatsApp Video 2026-04-10 at 23.08.04.mp3" type="audio/mp3">
+                    </audio>
+                </div>
+
+                <div class="video-container">
+                    <div class="section-card">
+                        <h3><i class="fas fa-play-circle"></i> Featured Tutorial</h3>
+                        <video controls>
+                            <source src="Download.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+
+                <div class="gallery-container">
+                    <h3><i class="fas fa-images"></i> Katalog Desain</h3>
+                    <div class="gallery-grid">
+                        <div class="gallery-item">
+                            <img src="1.PNG.jpg">
+                            <div class="overlay">
+                                <button onclick="openBooking('Elegant Brown Gold', '1.PNG.jpg')"><i class="fas fa-calendar-plus"></i> Booking</button>
+                                <button onclick="addToFavorite('Elegant Brown Gold', '1.PNG.jpg')"><i class="fas fa-heart"></i> Favorit</button>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="2.PNG.jpg">
+                            <div class="overlay">
+                                <button onclick="openBooking('Luxury Winter', '2.PNG.jpg')"><i class="fas fa-calendar-plus"></i> Booking</button>
+                                <button onclick="addToFavorite('Luxury Winter', '2.PNG.jpg')"><i class="fas fa-heart"></i> Favorit</button>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="3.PNG.jpg">
+                            <div class="overlay">
+                                <button onclick="openBooking('White Abstract', '3.PNG.jpg')"><i class="fas fa-calendar-plus"></i> Booking</button>
+                                <button onclick="addToFavorite('White Abstract', '3.PNG.jpg')"><i class="fas fa-heart"></i> Favorit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="booking-list" class="content-section" style="display:none;">
+                <h2><i class="fas fa-list"></i> Riwayat Booking Anda</h2>
+                <div id="booking-container" class="data-container">
+                    <p class="empty-msg">Belum ada data booking.</p>
+                </div>
+            </section>
+
+            <section id="favorit-list" class="content-section" style="display:none;">
+                <h2><i class="fas fa-heart"></i> Desain Favorit</h2>
+                <div id="favorite-container" class="gallery-grid">
+                    <p class="empty-msg">Belum ada desain favorit.</p>
+                </div>
+            </section>
+
+            <section id="akun-saya" class="content-section" style="display:none;">
+                <div class="profile-card">
+                    <i class="fas fa-user-circle"></i>
+                    <h2>Profil Pengguna</h2>
+                    <hr>
+                    <div class="profile-info">
+                        <p><strong>Nama:</strong> Mony User</p>
+                        <p><strong>Email:</strong> mony@nails.com</p>
+                        <p><strong>Member:</strong> Silver ✨</p>
+                        <p><strong>Lokasi:</strong> Jakarta, Indonesia</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="modalBooking" class="modal">
+        <div class="modal-content">
+            <h3>Isi Data Booking ✨</h3>
+            <p id="selected-design-text"></p>
+            <form id="formBooking">
+                <input type="hidden" id="designName">
+                <input type="text" id="custName" placeholder="Nama Lengkap Kamu" required>
+                <input type="date" id="bookDate" required>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-save">Konfirmasi</button>
+                    <button type="button" onclick="closeModal()" class="btn-cancel">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let favorites = [];
+        let bookings = [];
+
+        // Fungsi Ganti Halaman
+        function showSection(sectionId, element) {
+            document.querySelectorAll('.content-section').forEach(s => s.style.display = 'none');
+            document.getElementById(sectionId).style.display = 'block';
+            
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // Fitur Favorit
+        function addToFavorite(name, img) {
+            if (!favorites.some(f => f.name === name)) {
+                favorites.push({name, img});
+                alert("Berhasil masuk list Favorit! ❤️");
+                renderFavorites();
+            } else {
+                alert("Sudah ada di daftar favorit kamu!");
+            }
+        }
+
+        function renderFavorites() {
+            const container = document.getElementById('favorite-container');
+            if (favorites.length === 0) return;
+            container.innerHTML = favorites.map(f => `
+                <div class="gallery-item">
+                    <img src="${f.img}">
+                    <div class="item-label">${f.name}</div>
+                </div>
+            `).join('');
+        }
+
+        // Fitur Booking
+        function openBooking(name, img) {
+            document.getElementById('modalBooking').style.display = 'flex';
+            document.getElementById('selected-design-text').innerText = "Desain: " + name;
+            document.getElementById('designName').value = name;
+        }
+
+        function closeModal() {
+            document.getElementById('modalBooking').style.display = 'none';
+        }
+
+        document.getElementById('formBooking').onsubmit = function(e) {
+            e.preventDefault();
+            const data = {
+                design: document.getElementById('designName').value,
+                customer: document.getElementById('custName').value,
+                date: document.getElementById('bookDate').value
+            };
+            bookings.push(data);
+            alert("Booking Berhasil! Admin akan segera hubungi kamu. ✨");
+            renderBookings();
+            closeModal();
+            this.reset();
+        }
+
+        function renderBookings() {
+            const container = document.getElementById('booking-container');
+            container.innerHTML = bookings.map(b => `
+                <div class="section-card booking-card">
+                    <p><strong><i class="fas fa-magic"></i> Desain:</strong> ${b.design}</p>
+                    <p><strong><i class="fas fa-user"></i> Nama:</strong> ${b.customer}</p>
+                    <p><strong><i class="fas fa-calendar-alt"></i> Tanggal:</strong> ${b.date}</p>
+                    <span class="status-badge">Pending</span>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
